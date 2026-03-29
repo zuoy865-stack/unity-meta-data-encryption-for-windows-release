@@ -44,3 +44,26 @@ English
 10、Important for developers:
    If you decide to stop using this encryption tool in the future, you must restore the original Unity MetadataLoader.cpp.
    Otherwise, games built with the modified MetadataLoader may fail to run correctly.
+
+
+
+   密钥说明：
+   
+本工具不使用单一固定的全局密钥。每次执行加密时，程序都会根据构建参数动态派生本次构建专用的密钥材料，因此不同用户、不同项目，甚至同一项目的不同构建结果，通常都会生成不同的实际密钥与数据布局。
+
+请注意：
+使用相同的加密程序，并不意味着不同构建之间共享相同的有效密钥。
+
+自定义密钥说明：
+如果使用者希望改为自己的专属密钥，必须同时修改加密端和解密端（包括 metadataEmbedder 与 MetadataLoader.cpp）的对应逻辑；仅修改其中一侧会导致程序无法正常加载 metadata。
+
+
+
+Key Notice:
+This tool does not use a single fixed global key. Instead, it derives build-specific key material dynamically during each encryption run. As a result, different users, different projects, and even different builds of the same project will normally produce different effective keys and data layouts.
+
+Please note:
+Using the same encryption tool does not mean that different builds share the same effective key.
+
+Custom Key Notice:
+If a user wants to use their own custom secret key, they must modify both the encryption side and the decryption side accordingly, including metadataEmbedder and MetadataLoader.cpp. Changing only one side will cause metadata loading to fail.
