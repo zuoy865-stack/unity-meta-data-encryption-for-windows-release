@@ -67,9 +67,7 @@ namespace il2cpp
         static const uint64_t kEmbeddedMetadataMagicV2 = 0xD14C2A11B16F00DULL ^ 0x6A09E667F3BCC909ULL;
         static const uint32_t kEmbeddedMetadataVersionV2 = 2;
 
-        // ------------------------------------------------------------
         // Small helpers
-        // ------------------------------------------------------------
 
         static inline uint32_t ReadU32LE(const uint8_t* p)
         {
