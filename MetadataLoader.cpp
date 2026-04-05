@@ -1,4 +1,3 @@
-// MetadataLoader.cpp
 #include "il2cpp-config.h"
 #include "MetadataLoader.h"
 #include "os/File.h"
@@ -27,10 +26,6 @@ namespace il2cpp
 {
     namespace vm
     {
-
-        // ------------------------------------------------------------
-        // footer / manifest structures
-        // ------------------------------------------------------------
 
 #pragma pack(push, 1)
         struct EmbeddedMetadataFooterV2
@@ -68,7 +63,7 @@ namespace il2cpp
         };
 #pragma pack(pop)
 
-        // ²»ÒªÓÃÌ«Ö±°×µÄ ASCII magic
+        // ä¸è¦ç”¨å¤ªç›´ç™½çš„ ASCII magic
         static const uint64_t kEmbeddedMetadataMagicV2 = 0xD14C2A11B16F00DULL ^ 0x6A09E667F3BCC909ULL;
         static const uint32_t kEmbeddedMetadataVersionV2 = 2;
 
@@ -144,10 +139,7 @@ namespace il2cpp
             return out;
         }
 
-        // ------------------------------------------------------------
         // CRC32
-        // ------------------------------------------------------------
-
         static uint32_t Crc32(const uint8_t* data, size_t size)
         {
             static uint32_t table[256];
@@ -172,9 +164,7 @@ namespace il2cpp
             return crc ^ 0xFFFFFFFFu;
         }
 
-        // ------------------------------------------------------------
         // Manifest obfuscation (light)
-        // ------------------------------------------------------------
 
         static void DeobfuscateManifest(uint8_t* manifest, uint32_t manifestSize, uint64_t buildSalt)
         {
@@ -390,7 +380,7 @@ namespace il2cpp
             if (sanity != 0xFAB11BAFu)
                 return false;
 
-            // °æ±¾·¶Î§¸ù¾İÄãÏîÄ¿¿ÉÔÙÊÕ½ô
+            // ç‰ˆæœ¬èŒƒå›´æ ¹æ®é¡¹ç›®å¯å†æ”¶ç´§
             if (version < 20 || version > 40)
                 return false;
 
@@ -456,7 +446,7 @@ namespace il2cpp
        
         void* MetadataLoader::LoadMetadataFile(const char* fileName)
         {
-            // ¶Ô Windows ÏÈ×ß×Ô¶¨ÒåÇ¶Èë metadata Âß¼­
+            // å¯¹ Windows å…ˆèµ°è‡ªå®šä¹‰åµŒå…¥ metadata é€»è¾‘ï¼Œå…¶ä½™ä¸å˜
 #if IL2CPP_TARGET_WINDOWS
             IL2CPP_ASSERT(fileName != NULL);
             IL2CPP_ASSERT(strcmp(fileName, "global-metadata.dat") == 0);
@@ -597,7 +587,6 @@ namespace il2cpp
             return metadataBuf;
 
 #else
-    // ·Ç Windows Æ½Ì¨ÏÈ±£ÁôÄãÔ­Ê¼Âß¼­
             std::string resourcesDirectory = utils::PathUtils::Combine(utils::Runtime::GetDataDir(), utils::StringView<char>("Metadata"));
             std::string resourceFilePath = utils::PathUtils::Combine(resourcesDirectory, utils::StringView<char>(fileName, strlen(fileName)));
 
