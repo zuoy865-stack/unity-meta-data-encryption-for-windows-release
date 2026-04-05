@@ -1,4 +1,3 @@
-// MetadataEmbedder.cpp
 #include <cstdint>
 #include <cstring>
 #include <fstream>
@@ -310,7 +309,7 @@ static std::vector<EncryptedChunkDescriptor> BuildRandomizedChunks(uint32_t tota
         offset += size;
     }
 
-    // ´òÂÒÖ´ĞĞË³Ğò
+    // æ‰“ä¹±æ‰§è¡Œé¡ºåº
     for (size_t i = 0; i + 1 < chunks.size(); ++i)
     {
         size_t j = i + (size_t)(XorShift64(rng) % (chunks.size() - i));
@@ -364,9 +363,9 @@ static bool RunChunkStateMachineEncrypt(
 
         uint8_t* chunkPtr = metadata + d.offset;
 
-        // ×¢Òâ£º¼ÓÃÜ¶ËÕâÀïÏÈ tail£¬ÔÙ round ÕıÏò
-        // loader ¶ËÊÇ round ÄæĞò£¬ÔÙ tail
-        // ÕâÑùÕûÌå»¥Äæ
+        // åŠ å¯†ç«¯è¿™é‡Œå…ˆ tailï¼Œå† round æ­£å‘
+        // loader ç«¯æ˜¯ round é€†åºï¼Œå† tail
+        // è¿™æ ·æ•´ä½“äº’é€†
         ApplyTailFixup(chunkPtr, d.size, d.tailMode, d.tailValue);
 
         for (uint8_t round = 0; round < d.roundCount; ++round)
@@ -495,10 +494,10 @@ int main(int argc, char** argv)
         }
         else
         {
-            std::cout << "ÇëÕ³Ìù GameAssembly.dll Â·¾¶²¢°´ Enter:\n";
+            std::cout << "è¯·ç²˜è´´ GameAssembly.dll è·¯å¾„å¹¶æŒ‰ Enter:\n";
             std::getline(std::cin, dllPath);
 
-            std::cout << "ÇëÊäÈë global-metadata.dat Â·¾¶²¢°´ Enter:\n";
+            std::cout << "è¯·è¾“å…¥ global-metadata.dat è·¯å¾„å¹¶æŒ‰ Enter:\n";
             std::getline(std::cin, metadataPath);
         }
 
@@ -521,7 +520,7 @@ int main(int argc, char** argv)
         if (metadataPlain.size() < 0x20)
             throw std::runtime_error("Metadata too small.");
 
-        //  sanity ¼ì²é
+        //  sanity æ£€æŸ¥
         uint32_t sanity = ReadU32LE(metadataPlain.data());
         if (sanity != 0xFAB11BAFu)
             throw std::runtime_error("Input metadata sanity mismatch.");
